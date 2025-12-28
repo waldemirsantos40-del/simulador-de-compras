@@ -1,5 +1,5 @@
 {
-  "name": "Simulador de Cálculos de Compras",
+  "name": "simulador-de-cálculos-de-compras",
   "description": "Uma calculadora de compras para simular o valor total de um pedido com base na quantidade de produtos.",
   "requestFramePermissions": []
 }
