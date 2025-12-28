@@ -1,0 +1,17 @@
+<main class="container mx-auto p-4 md:p-6">
+    <div class="space-y-4">
+      <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-3">Nossos Produtos</h2>
+      @for (product of products(); track product.code) {
+        <div class="bg-white rounded-xl shadow-lg p-4 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 transition-shadow hover:shadow-xl">
+          <div class="flex-grow">
+            <p class="font-bold text-slate-800">{{ product.name }}</p>
+            <p class="text-sm text-slate-500">{{ product.code }}</p>
+            <p class="text-sm text-slate-600 mt-1 max-w-prose">{{ product.description }}</p>
+          </div>
+          <div class="flex-shrink-0 w-full sm:w-48 text-left sm:text-right">
+              <p class="text-lg font-semibold text-emerald-600">{{ product.price | currency:'BRL':'symbol':'1.2-2' }}</p>
+          </div>
+        </div>
+      }
+    </div>
+</main>
