@@ -2,7 +2,8 @@
     <div class="space-y-4">
       <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-3">Nossos Produtos</h2>
       @for (product of products(); track product.code) {
-        <div class="bg-white rounded-xl shadow-lg p-4 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 transition-shadow hover:shadow-xl">
+        <div class="bg-white rounded-xl shadow-lg p-4 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 transition-shadow hover:shadow-xl"
+             [class.opacity-60]="product.price === 0">
           <div class="flex-grow">
             <p class="font-bold text-slate-800">{{ product.name }}</p>
             <p class="text-sm text-slate-500">{{ product.code }}</p>
@@ -10,6 +11,18 @@
           </div>
           <div class="flex-shrink-0 w-full sm:w-48 text-left sm:text-right">
               <p class="text-lg font-semibold text-emerald-600">{{ product.price | currency:'BRL':'symbol':'1.2-2' }}</p>
+              @if (product.price > 0) {
+                <div class="mt-2 flex items-center justify-start sm:justify-end">
+                    <label for="qty-about-{{product.code}}" class="text-sm font-medium text-slate-600 mr-2">Qtd.:</label>
+                    <input id="qty-about-{{product.code}}" type="number" min="0" class="w-20 px-2 py-1 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 transition"
+                        [ngModel]="product.quantity" 
+                        (ngModelChange)="updateQuantity(product.code, $event)">
+                </div>
+              } @else {
+                <div class="mt-2 text-sm font-medium text-red-600 text-left sm:text-right">
+                    Indisponível
+                </div>
+              }
           </div>
         </div>
       }
